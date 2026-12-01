@@ -61,6 +61,12 @@ python -c "import torch; import torchvision; print('PyTorch:', torch.__version__
 
 如果能够正常输出两个版本号且没有报错，说明两个模块可以正常导入。
 
+习题绘图还需要 matplotlib：
+
+```bash
+python -m pip install matplotlib
+```
+
 ## 5. 测试 MNIST 数据集
 
 新建 `check_mnist.py`，写入以下代码：
@@ -107,12 +113,16 @@ Label: 5
 
 ## 6. 运行 CNN 项目
 
-在完成 `main.py` 中的数据加载、训练循环与测试函数后，在项目目录执行：
+`main.py` 已提供完整训练程序。在项目目录执行：
 
 ```bash
 conda activate torch-study
 python main.py
 ```
+
+程序默认训练 10 轮，将原训练集划分为 50,000 张训练图像和 10,000 张验证图像，最后评估独立的 10,000 张测试图像。训练历史保存在 `results/training_history.csv`，模型保存在 `results/mnist_cnn.pth`，配置和测试指标也保存在 `results/`。再次运行会覆盖这些结果，比较不同参数时请分别保存。
+
+代码默认随机种子为 `2`；实验报告中请记录实际使用的种子。习题 1 的类别统计以原始 60,000 张训练图像为准。其余绘图和对照实验需按习题要求自行扩展代码。
 
 如果使用 Jupyter Notebook，请选择 `torch-study` 对应的内核。若尚未注册内核，可在该环境中执行：
 
@@ -128,7 +138,7 @@ conda env export --no-builds > environment.yml
 python -m pip freeze > requirements.txt
 ```
 
-这些文件记录当前环境的依赖，但可能包含平台相关的软件包。
+这些文件记录当前环境的依赖，但可能包含平台相关的软件包和本机路径。随附的 `environment.yml` 和 `requirements.txt` 仅供参考，请勿直接用于恢复环境；按上述步骤安装本项目所需依赖即可。
 
 ## 8. 注意事项
 
